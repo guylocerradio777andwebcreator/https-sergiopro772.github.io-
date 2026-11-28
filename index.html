@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bienvenido - Sergio Pro 772</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;padding:20px}
+  .caja{max-width:600px}
+  h1{font-size:50px}
+  p{font-size:20px;margin-top:10px;color:#ccc}
+  .idiomas{margin-top:25px;font-size:18px;line-height:1.8;color:#eee}
+  .box{margin-top:25px;border:2px solid #fff;border-radius:15px;padding:20px}
+  .grande{font-size:38px;font-weight:bold}
+  .peque{font-size:13px;color:#aaa;letter-spacing:2px;margin-top:5px}
+</style>
+</head>
+<body>
+  <div class="caja">
+    <h1>Bienvenido a mi web</h1>
+    <p>Sergio Pro 772</p>
+
+    <div class="idiomas">
+      Привет, я новичок в создании сайтов на GitHub.<br>
+      היי, אני חדש ביצירת אתרים ב-GitHub.<br>
+      Salut, sunt nou în crearea de site-uri web pe GitHub.<br>
+      Sup, I’m new to creating websites on GitHub.
+    </div>
+
+    <div class="box">
+      <div class="grande" id="hora">--:--:--</div>
+      <div class="peque">HORA EN RUSIA • MOSCÚ</div>
+    </div>
+
+    <div class="box">
+      <div class="peque">TU IP ES:</div>
+      <div class="grande" id="mi-ip" style="font-size:28px;">Cargando...</div>
+    </div>
+  </div>
+
+<script>
+  function actualizar(){
+    let ahora = new Date();
+    let moscu = new Date(ahora.toLocaleString("en-US",{timeZone:"Europe/Moscow"}));
+    document.getElementById('hora').innerText = moscu.toLocaleTimeString('es-ES');
+  }
+  setInterval(actualizar,1000); actualizar();
+
+  fetch('https://api.ipify.org?format=json')
+    .then(r=>r.json())
+    .then(d=>{ document.getElementById('mi-ip').innerText = d.ip; })
+    .catch(()=>{ document.getElementById('mi-ip').innerText = "No disponible"; });
+</script>
+</body>
+  </html>
